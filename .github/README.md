@@ -85,5 +85,6 @@ Close the Arduino IDE Serial Monitor first. The scripts restart the ESP32 at sta
 
 - Raw physiological recordings (`BP_Project/recordings/` and older raw ECG files): kept
   private. Summaries are in the log and `BP_Project/BP_Report_v2.csv`.
-- `Part_1.mat` (851 MB): UCI Cuff-Less Blood Pressure Estimation dataset, part 1 — download
-  it from the UCI Machine Learning Repository.
+- `Part_1.mat` (851 MB, over GitHub's 100 MB limit and already compressed): the public UCI
+  Cuff-Less Blood Pressure Estimation dataset. Download link, licence, citation and checksum:
+  [`BP_Project/DATASET.md`](../BP_Project/DATASET.md).

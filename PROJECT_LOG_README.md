@@ -609,6 +609,38 @@ of the same session 129/85. The 15.4 ms value is from one person in one session:
   `ashik5169@users.noreply.github.com` (no personal e-mail published).
 - First upload: 78 files, about 20 MB.
 
+### 2026-11-30 — Session 13 (Claude Code): ESP32 only, Uno report removed, dataset note
+
+**Ashik's decisions**
+
+1. Raw personal recordings stay **private** (not on GitHub).
+2. **The project is ESP32-based only.** Everything made for the Arduino Uno (the MCU-lab
+   work) is his other course work, not part of this project, and must not be in it.
+3. Make the large file small enough to upload, if possible.
+
+**Done**
+
+- `ECG_Cuffless_BP_Project_Report.pdf` (the 3 Oct MCU-lab report describing the Arduino
+  Uno version) **deleted from the project folder**. It was byte-identical (SHA-256
+  `51e4a478…2321`) to `2_ProjectReport.pdf` and `ddddd.pdf` in
+  `D:\EEE\EEE 3.1\MCU lab EEE 3110\mcu project\`, so no content was lost. Its
+  `.gitignore` rule was removed since the file is gone. It was never uploaded to GitHub.
+- Checked the repository for other Arduino Uno material: none. All sketches in
+  `arduinocodes/` are ESP32 sketches (GPIO34/18/19, GPIO21/22). The MCU-lab folder on
+  `D:` was not touched. The Uno version is still mentioned in this log's 13 Nov notes as
+  history of how the 127/83 result was traced to the ESP32 system.
+- **`Part_1.mat` cannot be made small enough for GitHub without changing the data.** It
+  is a MATLAB 7.3 (HDF5) file that is already compressed: zlib level 9 on a 20 MB slice
+  kept 98.9 % of the size, so the 851 MB file would stay far above GitHub's 100 MB limit.
+  Shrinking it further would mean converting the numbers to lower precision, i.e. a
+  different dataset. Instead, new `BP_Project/DATASET.md` gives the official UCI source,
+  DOI 10.24432/C5B602, licence CC BY 4.0, download link, citation, and the SHA-256 of our
+  copy (`c065c97a…7281`, 851,344,467 bytes), so anyone can get the identical file.
+  `.github/README.md` links to it.
+
+**Files changed:** `ECG_Cuffless_BP_Project_Report.pdf` (deleted, duplicate),
+`.gitignore`, `.github/README.md`, `BP_Project/DATASET.md` (new), this entry.
+
 ## 6. Open issues (carried forward)
 
 1. ~~Hardware state unknown since the failed 3 Oct session.~~ Resolved 2026-11-30 (Session 7): working again.

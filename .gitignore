@@ -26,8 +26,3 @@ matlabrelax.mat
 
 # ---- Local per-person calibration (contains a cuff reading) ----
 BP_Project/bp_calibration.json
-
-# ---- Not published for now (see PROJECT_LOG_README.md, Session 12) ----
-# MCU-lab report of 3 Oct: names another person and describes the Arduino Uno version
-# while quoting the ESP32 result. Ashik decides whether it goes public.
-ECG_Cuffless_BP_Project_Report.pdf
