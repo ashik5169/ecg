@@ -1,0 +1,33 @@
+# ---- Python / build leftovers ----
+__pycache__/
+*.pyc
+/python
+
+# ---- Too large for GitHub (100 MB file limit) ----
+# UCI Cuff-Less BP dataset part 1 (851 MB); download it from the UCI repository
+Part_1.mat
+BP_Project/Part_1.mat
+data.zip
+*.zip
+
+# Full 4 MB flash dump of an old, unknown ESP32 sketch (restore only, kept locally)
+arduinocodes/firmware_backup/
+
+# ---- Raw personal physiological recordings (kept private, not published) ----
+# Summaries of these measurements are in PROJECT_LOG_README.md and BP_Report_v2.csv.
+BP_Project/recordings/
+BP_Project/live_data.csv
+BP_Project/patient_test_01.csv
+ecg_data.csv
+ecg_data_relaxed.csv
+results/
+matlab.mat
+matlabrelax.mat
+
+# ---- Local per-person calibration (contains a cuff reading) ----
+BP_Project/bp_calibration.json
+
+# ---- Not published for now (see PROJECT_LOG_README.md, Session 12) ----
+# MCU-lab report of 3 Oct: names another person and describes the Arduino Uno version
+# while quoting the ESP32 result. Ashik decides whether it goes public.
+ECG_Cuffless_BP_Project_Report.pdf

@@ -1,0 +1,14 @@
+{
+  "ecg_data.csv": "3ef3c923777d7fac1c6c0c6a71fac874bb145a2d199fbe56689207bbde337b1d",
+  "ecg_data_relaxed.csv": "c2f9a0dace33728c35f0665c28def13253e499216483389fb764b75649008ee9",
+  "ecg_live.py": "7b002f52ef571e9a5cce2cf6d2a986ceb30b9ee3e983b59a8f91b790aafb9421",
+  "ecg_record.py": "c944866e3614a472b7a70ed48a4c3b6d7a86c1e255407ed8352cec2c5326f50a",
+  "matlab.mat": "6d884d3287aa454bc3c64b3fd1d39a01f2ccaa386f1b0e6c1db1a997f917b35a",
+  "matlabrelax.mat": "77fbf5b91620383e088d973b2d1ca4cd3d91c392d596bb87fcf177c366adaa2f",
+  "README.md": "028161f02799e8cee708053b4b28479e810b3d939b6ccc5e38a8043700e8c979",
+  "arduinocodes\\fourth\\fourth.ino": "81724445c6ee8ad9a6c96daa9d9d731f19780c79abbda28771b4140065fa27f1",
+  "arduinocodes\\liveecg\\liveecg.ino": "8929134e14a61737859c5f497a5b4c6f0f8aaa23d927f998212d76c5f8aa29b9",
+  "arduinocodes\\recordingptom\\recordingptom.ino": "c7c6070aa9fb05109de7501c480d0102ffa04aba4a34ac6b8f5986556021fbda",
+  "arduinocodes\\secondtwoline\\secondtwoline.ino": "cacca0f78236504950906c4220ddec4e2374202870e60bde1a0e3aa129521496",
+  "arduinocodes\\thirdrpeak\\thirdrpeak.ino": "cacca0f78236504950906c4220ddec4e2374202870e60bde1a0e3aa129521496"
+}
