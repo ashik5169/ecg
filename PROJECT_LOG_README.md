@@ -649,7 +649,10 @@ change from this laptop (no GitHub CLI or API access), so Ashik does it himself:
 Settings → General → Danger Zone → Change repository visibility → Make private.
 Uploads keep working the same way once it is private. Until it is switched, the repository
 is still public; it was public from about 11:00 on 30 Nov and never contained raw
-recordings. **Visibility change: NOT VERIFIED yet.**
+recordings. **Update (11:10, 30 Nov): VERIFIED private.** After Ashik's second try,
+an anonymous request to https://github.com/ashik5169/ecg returns HTTP 404 (it returned
+200 with the "Public" label after the first try, which had not gone through), and
+`git ls-remote` from this laptop still reaches the repository, so uploads keep working.
 
 ## 6. Open issues (carried forward)
 
