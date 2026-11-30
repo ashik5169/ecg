@@ -26,3 +26,6 @@ matlabrelax.mat
 
 # ---- Local per-person calibration (contains a cuff reading) ----
 BP_Project/bp_calibration.json
+
+# ---- Regenerable MATLAB model (47 MB): run BP_Project/BP_model_training_v2.m ----
+BP_Project/BP_model_v2.mat

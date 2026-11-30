@@ -654,16 +654,95 @@ an anonymous request to https://github.com/ashik5169/ecg returns HTTP 404 (it re
 200 with the "Public" label after the first try, which had not gone through), and
 `git ls-remote` from this laptop still reaches the repository, so uploads keep working.
 
+### 2026-11-30 — Session 15 (Claude Code): the PAT method on the UCI hospital dataset
+
+**Asked:** Ashik is far from the cuff and asked whether the working prototype is enough.
+Answer given: enough for a working prototype/demo; not enough for a journal paper, which
+must show accuracy against a reference and tracking of BP changes. He chose the MATLAB
+dataset work first (needs no cuff and no hardware; the dataset has invasive arterial BP).
+
+**Runs (MATLAB R2018a from the command line, `matlab -nodesktop -r ...`; Signal and
+Statistics toolboxes licensed)**
+
+1. `BP_Project/BP_dataset_v2.m` — **first ever run.** Before it, two changes (documented
+   in the file header as fix 6): PAT now uses sub-sample timing (`refine_peaks`, the same
+   parabola method as `bp_core.py`), and each window's start sample (`win_start`) is
+   saved. Tested on the first 50 records (4 s, plausible values), then all 3000 records in
+   about 2 min: **16,593 windows of 30 s from 2,043 records** → `BP_dataset_v2.mat`
+   (1.3 MB).
+2. `BP_Project/BP_model_training_v2.m` — **first ever run.** Only change: plots are also
+   saved as PNG files (`analysis/results/BP_v2_*_unseen_records.png`), so it runs without
+   a screen. Result on unseen records (80/20 split by record): SBP MAE 12.35, 0.81 ±
+   16.59 mmHg, R 0.64 (baseline MAE 17.21); DBP MAE 7.39, −0.61 ± 9.88 (baseline 9.32);
+   MAP MAE 7.45 (baseline 9.84). Model file `BP_model_v2.mat` is 47 MB and regenerable,
+   so it is git-ignored.
+3. New `BP_Project/analysis/dataset_timing_check.m` (every 10th record): ECG→arterial
+   upstroke 280 ms, ECG→finger PPG 552 ms, so **the hospital PPG lags the arterial pulse by
+   ~276 ms** (89 % of windows), a delay inside the monitor. First run failed only because
+   MATLAB's `run` changes folder; fixed by building paths from `mfilename('fullpath')`.
+4. New `BP_Project/analysis/dataset_pat_eval.py`: questions A (no calibration),
+   B (calibrate on the first window, estimate later ones; hold vs prototype slopes vs slope
+   fitted on other records, 5-fold split by record), C (within-record correlation),
+   D (PAT vs RR).
+
+**How the analysis was decided (for honesty).** The first run of B showed a pooled slope
+of ~0 because 1–2 % of windows had PAT jumps of about one heartbeat (wrong-beat
+matching, caused by the monitor delay at high heart rates). A beat-matching check was
+then added: PAT changes > 50 ms since calibration are rejected as measurement errors,
+for every method alike (reason in the script: published sensitivities 0.5–2 ms/mmHg, so
+> 50 ms would mean a 25–100 mmHg change within minutes). Both versions, with and
+without the check, are reported. No other variants were tried.
+
+**Results** (full tables: `BP_Project/analysis/DATASET_RESULTS.md`; numbers:
+`analysis/results/dataset_pat_eval.json`)
+
+| | SBP error (mean ± SD) | SBP MAE | DBP error | DBP MAE |
+|---|---|---|---|---|
+| A. No calibration, guess the average | 0.0 ± 22.3 | 18.5 | 0.0 ± 10.8 | 8.5 |
+| A. No calibration, linear PAT | 0.0 ± 22.2 | 18.2 | 0.0 ± 10.8 | 8.5 |
+| B. Calibrated, repeat calibration value | 0.8 ± 8.9 | 5.3 | 0.4 ± 5.1 | 2.8 |
+| B. Calibrated, PAT with prototype slopes −500/−250 | 0.7 ± 9.4 | 6.5 | 0.4 ± 5.3 | 3.5 |
+| B. Calibrated, PAT with fitted slopes −193/−88 | 0.8 ± 8.6 | 5.3 | 0.4 ± 5.0 | 2.8 |
+
+(B with the beat-matching check: 14,287 windows; it rejected 1.8 %. Without the check,
+the prototype slopes give SBP 0.8 ± 26.0.) When SBP really changed by ≥ 10 mmHg, SBP MAE
+was 19.1 (hold), 15.4 (prototype slopes), 17.6 (fitted). PAT change vs SBP change
+r = −0.26. Within 515 records with real BP changes: median r(PAT, SBP) −0.28, negative
+in 74 %.
+
+**Conclusions (stated plainly)**
+
+1. PAT cannot rank different people's BP without calibration (r = +0.13 across windows).
+   Per-person calibration stays essential; candidate direction A (kiosk without
+   calibration) looks hard: even 9 features with ML reach only SBP ± 16.6 mmHg.
+2. After calibration PAT moves the right way but weakly. Over these short records (median
+   BP change 2.9 mmHg), it beats "repeat the calibration value" only slightly.
+3. The prototype's default slopes look ~2.5× too steep for this data. **Not changed** in
+   `bp_core.py`: the hospital PPG and ICU patients differ from the MAX30102 and healthy
+   people. The prototype's slopes should come from its own cuff data.
+4. Proposed (not done): a "PAT jump since calibration" check in `bp_core.py`.
+
+**Files changed:** `BP_Project/BP_dataset_v2.m`, `BP_Project/BP_model_training_v2.m`
+(edited as above); new `BP_Project/BP_dataset_v2.mat`,
+`BP_Project/analysis/dataset_pat_eval.py`, `dataset_timing_check.m`,
+`DATASET_RESULTS.md`, `analysis/results/` (JSON, CSV, 3 PNG); `.gitignore` (+
+`BP_model_v2.mat`); `.github/README.md` (status row); this entry; section 6 updated.
+
 ## 6. Open issues (carried forward)
 
 1. ~~Hardware state unknown since the failed 3 Oct session.~~ Resolved 2026-11-30 (Session 7): working again.
 2. One subject, three clean recordings, one cuff reading. Not enough for any accuracy claim.
-3. BP model is an uncalibrated population default; tracking of BP changes untested.
-4. PPG held at 100 samples/s inside a 250 Hz stream (10 ms PAT steps).
+3. BP model is an uncalibrated population default; tracking of BP changes untested on the
+   prototype. On hospital data (Session 15) PAT tracks changes only weakly after
+   calibration, and the default slopes look ~2.5× too steep.
+4. ~~PPG held at 100 samples/s inside a 250 Hz stream (10 ms PAT steps).~~ Resolved
+   2026-11-30 (Session 11): firmware V3 + sub-sample PAT.
 5. PAT includes the pre-ejection period, which changes independently of BP.
 6. SpO2 uses a generic curve, not calibrated for this sensor.
-7. MATLAB v2 dataset scripts never run; `Part_1.mat` duplicated; git repository bloated.
+7. ~~MATLAB v2 dataset scripts never run.~~ Run 2026-11-30 (Session 15). `Part_1.mat`
+   still duplicated on disk; `.git` still holds ~4 GB of unused objects (not uploaded).
 8. ECG-only app (`ecg_live.py`) open bugs listed in `VERIFICATION.md` remain.
+9. No "PAT jump since calibration" check in the prototype yet (Session 15).
 
 ## 7. Candidate directions for the "new" contribution (not decided, literature check pending)
 

@@ -15,6 +15,7 @@ student project (EEE, AUST). **It is an educational prototype, not a medical dev
 | Repeatability at rest | 5 × 30 s: HR 83.5 ± 0.7 BPM, PAT 241.6 ± 2.2 ms, BP ±1 mmHg |
 | Accuracy | **One** cuff comparison on one person: 127/83 vs cuff 129/91 mmHg. Not validated. |
 | BP model | Uncalibrated population default unless `bp_calibrate.py` was run with a cuff reading |
+| Method on hospital data | UCI dataset (2,043 ICU records, arterial-line reference): PAT needs per-person calibration; after calibration it tracks BP changes in the right direction but weakly (r ≈ −0.26); the default PAT slopes look ~2.5× too steep. Details: [`BP_Project/analysis/DATASET_RESULTS.md`](../BP_Project/analysis/DATASET_RESULTS.md) |
 
 The full, dated history of what was done, why, and what changed is in
 [`PROJECT_LOG_README.md`](../PROJECT_LOG_README.md). Older history (with the full source of

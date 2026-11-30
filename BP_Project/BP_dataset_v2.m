@@ -19,8 +19,14 @@
 %   5. Each record is cut into 30 s windows; record_id is saved so the training
 %      script can keep all windows of one record on the same side of the split.
 %
+%   6. (2026-11-30, before the first run) PAT uses sub-sample timing of the R peak
+%      and of the PPG upstroke (refine_peaks, the same parabola method as bp_core.py
+%      in the prototype). At 125 Hz one sample is 8 ms = 4 mmHg SBP in the default
+%      PAT model, so whole-sample timing would add noise. The start sample of each
+%      window (win_start) is also saved, for the per-record calibration analysis.
+%
 %  Output: BP_dataset_v2.mat with X (features), Y = [SBP DBP MAP], record_id,
-%          feature_names.  MATLAB R2018a compatible (Signal + Statistics toolboxes).
+%          win_start, feature_names.  MATLAB R2018a compatible (Signal + Statistics).
 
 clc; clear; close all;
 
@@ -32,7 +38,7 @@ win     = WIN_S * Fs;
 feature_names = {'HR','RR_mean','RR_std','PAT_median','PAT_std', ...
                  'PPG_amp','PPG_rise_time','PPG_HR','inv_PAT'};
 
-X = []; Y = []; record_id = [];
+X = []; Y = []; record_id = []; win_start = [];
 
 [b_qrs, a_qrs] = butter(3, [5 15]/(Fs/2), 'bandpass');
 [b_ecg, a_ecg] = butter(3, [0.5 40]/(Fs/2), 'bandpass');
@@ -91,11 +97,15 @@ for k = 1:numel(Part_1)
         if numel(up) < 5 || numel(pk) < 5 || numel(ft_val) < 5, continue; end
 
         %% ---------- PAT: R peak -> next PPG upstroke ----------
+        % beats are chosen with whole samples; the time difference uses sub-sample
+        % positions (R apex on the displayed ECG, upstroke on the PPG slope)
+        Rx  = refine_peaks(disp_ecg, R);
+        upx = refine_peaks(slope, up);
         maxPAT = 0.9*median(RR);
         PAT = [];
         for i = 1:numel(R)
-            c = up(up >= R(i) + round(0.10*Fs) & up <= R(i) + round(maxPAT*Fs));
-            if ~isempty(c), PAT(end+1) = (c(1) - R(i))/Fs; end %#ok<AGROW>
+            j = find(up >= R(i) + round(0.10*Fs) & up <= R(i) + round(maxPAT*Fs), 1);
+            if ~isempty(j), PAT(end+1) = (upx(j) - Rx(i))/Fs; end %#ok<AGROW>
         end
         if numel(PAT) < 5, continue; end
         PAT = PAT(abs(PAT - median(PAT)) < 0.06);
@@ -129,9 +139,27 @@ for k = 1:numel(Part_1)
         X(end+1,:)      = f;                 %#ok<AGROW>
         Y(end+1,:)      = [SBP DBP MAP];     %#ok<AGROW>
         record_id(end+1,1) = k;              %#ok<AGROW>
+        win_start(end+1,1) = s;              %#ok<AGROW>
     end
 end
 
-save('BP_dataset_v2.mat', 'X', 'Y', 'record_id', 'feature_names', 'Fs', 'WIN_S');
+save('BP_dataset_v2.mat', 'X', 'Y', 'record_id', 'win_start', 'feature_names', 'Fs', 'WIN_S');
 fprintf('Saved %d windows from %d records to BP_dataset_v2.mat\n', ...
         size(X,1), numel(unique(record_id)));
+
+
+function out = refine_peaks(y, idx)
+% Sub-sample position of each local maximum: parabola through the peak sample and its
+% two neighbours, offset limited to +-0.5 sample (same as refine_peaks in bp_core.py).
+out = double(idx);
+for k = 1:numel(idx)
+    i = idx(k);
+    if i > 1 && i < numel(y)
+        a = y(i-1); b = y(i); c = y(i+1);
+        den = a - 2*b + c;
+        if den < 0                      % a real maximum
+            out(k) = i + max(-0.5, min(0.5, 0.5*(a - c)/den));
+        end
+    end
+end
+end

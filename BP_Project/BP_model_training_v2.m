@@ -13,6 +13,10 @@
 
 clc; clear; close all;
 load('BP_dataset_v2.mat');
+% (2026-11-30) scatter plots are also saved as PNG files, so the script can run
+% without a screen (e.g. matlab -r) and the figures can go into the report
+outdir = fullfile('analysis', 'results');
+if ~exist(outdir, 'dir'), mkdir(outdir); end
 
 ok = all(isfinite(X),2) & all(isfinite(Y),2);
 X = X(ok,:);  Y = Y(ok,:);  record_id = record_id(ok);
@@ -49,6 +53,7 @@ for j = 1:3
     lim = [min(Yte(:,j)) max(Yte(:,j))]; plot(lim, lim, 'r--');
     xlabel(['Reference ' names{j} ' (mmHg)']); ylabel(['Predicted ' names{j} ' (mmHg)']);
     title([names{j} ' - unseen records']); grid on;
+    saveas(gcf, fullfile(outdir, ['BP_v2_' names{j} '_unseen_records.png']));
 end
 
 SBP_model = models{1}; DBP_model = models{2}; MAP_model = models{3};
