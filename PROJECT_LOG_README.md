@@ -641,6 +641,16 @@ of the same session 129/85. The 15.4 ms value is from one person in one session:
 **Files changed:** `ECG_Cuffless_BP_Project_Report.pdf` (deleted, duplicate),
 `.gitignore`, `.github/README.md`, `BP_Project/DATASET.md` (new), this entry.
 
+### 2026-11-30 — Session 14 (Claude Code): repository to be private
+
+**Ashik's decision:** the GitHub repository must be **private**, visible only to him and to
+people he invites. Changing visibility is a GitHub account setting, which Claude cannot
+change from this laptop (no GitHub CLI or API access), so Ashik does it himself:
+Settings → General → Danger Zone → Change repository visibility → Make private.
+Uploads keep working the same way once it is private. Until it is switched, the repository
+is still public; it was public from about 11:00 on 30 Nov and never contained raw
+recordings. **Visibility change: NOT VERIFIED yet.**
+
 ## 6. Open issues (carried forward)
 
 1. ~~Hardware state unknown since the failed 3 Oct session.~~ Resolved 2026-11-30 (Session 7): working again.
