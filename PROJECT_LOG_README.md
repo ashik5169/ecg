@@ -727,6 +727,22 @@ in 74 %.
 `BP_Project/analysis/dataset_pat_eval.py`, `dataset_timing_check.m`,
 `DATASET_RESULTS.md`, `analysis/results/` (JSON, CSV, 3 PNG); `.gitignore` (+
 `BP_model_v2.mat`); `.github/README.md` (status row); this entry; section 6 updated.
+(A follow-up commit narrowed the `.gitignore` rule `results/` to `/results/`: it had also
+hidden `BP_Project/analysis/results/`. The old ECG-app raw results stay private.)
+
+**Next steps discussed after Session 15 — both deferred by Ashik ("not now")**
+
+1. *"PAT jump since calibration" check.* Claude advised waiting: no calibration file exists
+   yet (checked), so there is nothing to compare with, and the wrong-beat matching it
+   guards against came from the hospital monitor's ~276 ms delay. The prototype's PAT
+   (~230 ms) sits well inside its 100–500 ms window, and it already rejects single beats
+   > 60 ms from the recording median. Add it together with the first cuff calibration.
+2. *Exercise test without a cuff* (rest → 2 min squats/stairs → a recording every minute
+   during recovery). It would show whether the prototype follows a real BP rise on a
+   healthy person; without a cuff it gives direction and timing, not mmHg. Not prepared.
+
+Advice recorded: getting access to any cuff (pharmacy, university medical centre, a basic
+home cuff) unlocks calibration, the prototype's own PAT slopes, and the jump check.
 
 ## 6. Open issues (carried forward)
 
