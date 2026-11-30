@@ -20,7 +20,7 @@ BP_Project/live_data.csv
 BP_Project/patient_test_01.csv
 ecg_data.csv
 ecg_data_relaxed.csv
-results/
+/results/
 matlab.mat
 matlabrelax.mat
 
