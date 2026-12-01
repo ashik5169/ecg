@@ -88,3 +88,13 @@ sampling rates (1000/100 Hz vs real data) and non-inverted PPG.
   (the user finds partial edits hard to apply).
 - Be honest about signal quality; label uncalibrated/low-quality values rather than hiding
   or inventing numbers. This is a prototype, not a medical device.
+
+## Repository and log rules (Ashik's decisions, added 2026-12-01)
+- After each piece of work, add an entry to `PROJECT_LOG_README.md` and push all necessary
+  files to https://github.com/ashik5169/ecg (branch `main`).
+- **Never add `Co-Authored-By: Claude` or any other Claude credit to commit messages.**
+  Ashik had it removed from the whole history on 2026-12-01.
+- `PROJECT_LOG_README.md` is the full project history: re-read it right before editing,
+  append a new entry, and never save an older copy over it (that deleted entries twice).
+- The project is ESP32-only (no Arduino Uno / MCU-lab material). Raw personal
+  recordings stay out of GitHub (`.gitignore`).
